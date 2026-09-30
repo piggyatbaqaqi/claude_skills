@@ -21,12 +21,19 @@ too thin to put on paper. No clinical modeling, ever.
 
 **Human factors and UX.** No Qt, no desktop GUI framework. He built the
 SKOL front end in React as the applied UX component of his master's. The
-concluding independent study included a full section on human factors:
-Don Norman (*The Design of Everyday Things*), David Marr (*Vision*),
-Andrew Csinger (*The Psychology of Visualization*), Martin Sarter
-(attention and memory). He wrote an annotated bibliography from that
-reading and offers it on request — its existence as a file has not been
-confirmed, so check before promising it again. He is comfortable in the
+concluding independent study included a full section on human factors,
+and its annotated bibliography is real and under revision control:
+`skol/IST690/Synoptic Key of Life website_ An Independent Study.md`,
+section `# Annotated Bibliography`. What it actually contains is **Don
+Norman** (*The Design of Everyday Things*), **David Marr** (*Vision*),
+**Andrew Csinger** (*The Psychology of Visualization*), **Colin Ware**
+(*Information Visualization: Perception for Design*), and Jimmy Wales on
+trust. He has also named **Martin Sarter** (attention and memory) as part
+of that reading, but Sarter is not in the document and it does not
+discuss attention or memory, so cite the four that are. "Available on
+request" is backed, and he can produce the file quickly. Note that `skol`
+is a public repo, so the bibliography could be linked outright if he ever
+prefers that to offering it on request. He is comfortable in the
 vocabulary, e.g. affordances versus signifiers.
 
 **Standards and conformance.** The strongest analogue for regulated
@@ -65,17 +72,23 @@ the first registration ever completed.
 
 ## Terms to avoid
 
-- **"Grizzly Agile"** — the operator has used this phrase; it could not
-  be verified as a named methodology. Keep it out of anything a hiring
-  manager reads until he confirms what it is.
+- **"Grizzly Agile"** — real, but keep it out of anything a hiring
+  manager reads. It is Ron Crocker's large-scale Agile method, only
+  partially published; the book deal was never finished. A reader cannot
+  look it up, which is the whole problem. It is fair game in a
+  methodology conversation with someone who knows the field.
 - **Crystal color names** — Cockburn's grid is graded by team size *and*
-  criticality. Reference the family and the grid rather than asserting
-  Yellow, Orange, or Sapphire for a given team; a reader who knows the
-  grid will catch a mis-mapping.
-- **Unfamiliar product domains** — he described a target's field as
-  "automated contrast ingestion" and the term was not confidently
-  understood, so it stayed out of both documents entirely. Silence beats
-  a wrong-domain claim. Ask him what the field actually is.
+  criticality. Reference the family and the grid; naming a colour in
+  first-contact material is showing off, and a reader who knows the grid
+  will catch a mis-mapping. Hold it in reserve to amplify later in a
+  process.
+- **A target's product domain** — do not explain a company's own product
+  back to it, and do not imply expertise picked up in conversation. He
+  described one target's field as "automated contrast ingestion"; the
+  word is *injection*, and what he knew came from a single lunch. The
+  domain stayed out of both documents, which was right either way. Ask
+  him what the field is, then leave it out unless he has standing in
+  it.
 
 ## Self-characterizations to flag
 

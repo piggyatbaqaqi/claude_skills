@@ -89,6 +89,17 @@ The analogue works because it is the same *shape* of work, and saying
 which standard was not done ("none of that is IEC 62304") is what makes
 the rest credible.
 
+## Verify any artifact you offer
+
+"Available on request" is a promise, and a reader who takes it up is the
+worst moment to discover the artifact says something else. Open the file
+before the letter promises it, and check that what the resume claims the
+artifact contains is what it actually contains. A reading list assembled
+from memory drifts: four of five names checked out, the fifth was not in
+the document at all, and the document held a better-known author the
+resume had omitted. The fix is cheap beforehand and embarrassing
+afterwards.
+
 ## Drafting
 
 Follow `references/house-style.md`. Two structural choices worth making
