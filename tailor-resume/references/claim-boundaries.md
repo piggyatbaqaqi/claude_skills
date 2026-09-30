@@ -28,10 +28,22 @@ section `# Annotated Bibliography`. What it actually contains is **Don
 Norman** (*The Design of Everyday Things*), **David Marr** (*Vision*),
 **Andrew Csinger** (*The Psychology of Visualization*), **Colin Ware**
 (*Information Visualization: Perception for Design*), and Jimmy Wales on
-trust. He has also named **Martin Sarter** (attention and memory) as part
-of that reading, but Sarter is not in the document and it does not
-discuss attention or memory, so cite the four that are. "Available on
-request" is backed, and he can produce the file quickly. Note that `skol`
+trust. Cite Norman, Marr, Csinger and Ware; those are the human-factors
+works. Wales (*The Seven Rules of Trust*) was extracurricular reading
+about community building, not part of the curriculum, so do not offer it
+as human-factors reading.
+
+**Martin Sarter** must not be resurrected. He appears in no version of
+the bibliography because he was **deliberately dropped**: attempting the
+summary, the operator concluded he did not understand the work at all,
+and removed it with Dr. Block's approval. That is a creditable act rather
+than a hole — it is the same refusal to claim what he cannot back that
+the rest of this file exists to protect — but it means Sarter is not
+reading he can discuss, and naming him would invite exactly the question
+he decided not to bluff. It also makes a good interview answer about
+recognising the limit of one's own comprehension.
+
+"Available on request" is backed, and he can produce the file quickly. Note that `skol`
 is a public repo, so the bibliography could be linked outright if he ever
 prefers that to offering it on request. He is comfortable in the
 vocabulary, e.g. affordances versus signifiers.

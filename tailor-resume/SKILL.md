@@ -97,8 +97,11 @@ before the letter promises it, and check that what the resume claims the
 artifact contains is what it actually contains. A reading list assembled
 from memory drifts: four of five names checked out, the fifth was not in
 the document at all, and the document held a better-known author the
-resume had omitted. The fix is cheap beforehand and embarrassing
-afterwards.
+resume had omitted. When the artifact and the memory disagree, ask why
+before assuming the artifact is incomplete — that fifth name had been
+removed on purpose, because he judged he did not understand the work, so
+citing it would have invited the one question he had honourably declined
+to bluff. The fix is cheap beforehand and embarrassing afterwards.
 
 ## Drafting
 
