@@ -67,28 +67,59 @@ Three times a recorded corpus fact has been ignored by later code. Read
 the manifest first, print the mapping, and index by the recorded drawing
 number.
 
-## 4. Look at the frames. All of them. Before any metric.
+## 4. Get the acceptance criterion before you measure anything
 
-This is the rule the project exists to enforce.
+**The deliverable is motion. Nothing measured on a single frame can see
+motion.**
 
-A spike once reported "no ghosting" from three frames out of 180. The
-operator opened the rest: *"gen_04.png has two heads and maybe 3 feet;
-gen_05.png has two bodies and three arms."* The retraction cost more
-than looking would have.
+This is the rule three retractions have now been spent on, and it is
+the one that is easiest to think you are already following.
 
-So: build contact sheets and read them, then open the frames that matter
-at full size.
+A spike reported "the easy test works" from frames that were clean,
+single-figure, correctly proportioned, hat on head, cane in hand. The
+operator looked and rejected it: the foot *jumps to the end position and
+holds*. There is no intermediate pose anywhere in the sequence. **A
+coherent drawing that is not between the keys is just a third drawing.**
+
+So before judging anything, settle what the operator is looking for.
+For an inbetweener it has been, consistently:
+
+> does an **identifiable part** — a foot, a hand, the tip of a prop —
+> travel through positions **intermediate between the two keys**, in
+> order, without jumping or holding?
+
+Coherence is a precondition, not the test. Report it as such.
+
+## 5. Look at a part across the sequence, not at frames
+
+Contact sheets catch broken drawings. They do **not** catch a held pose,
+because every frame in a hold looks fine on its own. A spike once
+reported "no ghosting" from three frames out of 180 — but looking at all
+180 would still not have caught the failure above.
+
+Two views, and you need both:
 
 ```bash
+# whole frames, to find broken drawings
 magick montage out/f0{00,01,02,03,04,05,06}.png \
   -tile 7x1 -geometry 380x263+3+3 -label '%f' row1.png
+
+# ONE BAND across every frame, enlarged, to see whether anything travels
+for f in 0 1 2 3 4 5 6 7 8; do
+  magick "out/f00$f.png" -crop 460x210+150+330 +repage -resize 300% "band_$f.png"
+done
+magick montage band_*.png -tile 9x1 -geometry 300x137+3+3 band.png
 ```
 
-Put the generated frames and the artist's drawings in **two rows of the
-same montage**, at the same positions. A difference you cannot see in
-that picture is not a finding.
+The band crop is what made the foot legible. Pick the band around the
+part that carries the motion, keep the crop **identical** across frames
+so positions are comparable, and enlarge it.
 
-## 5. Every metric is a hypothesis until a picture agrees with it
+Then put the generated frames and the artist's drawings in **two rows of
+the same montage**, at the same positions. A difference you cannot see
+in that picture is not a finding.
+
+## 6. Every metric is a hypothesis until a picture agrees with it
 
 Four have now been refuted on this corpus. Read
 `references/refuted-metrics.md` before proposing a fifth — and add yours
@@ -106,13 +137,13 @@ Thresholds must be a **fraction of the image's own range**, never a
 fixed offset — a fixed offset made one preprocessing arm look eight
 times better than another for no reason but its brightness.
 
-## 6. Check the defaults you inherited
+## 7. Check the defaults you inherited
 
 That third arm was a `--cfg 3.0` against the upstream default of 7.5.
 Before blaming a model, diff your settings against the ones its authors
 ship, and say in the write-up which you used.
 
-## 7. Vary the knob that is not on the question list
+## 8. Vary the knob that is not on the question list
 
 The Fun-InP spike's most useful result — frame count dominates
 everything, including the prompt — was not one of the questions asked.
@@ -120,13 +151,32 @@ A spike that only answers its brief is half a spike. Sweep one
 structural parameter the brief takes for granted.
 
 For generative video models specifically: **the frame count is a claim
-about how much motion exists between the keys.** These models are
-trained on 81-frame clips. Ask for 21 frames between two drawings one
-drawing apart and the model will invent most of a second of motion and
-ignore both keys. Drive the generator at the frame count the chart
-implies.
+about how much motion exists between the keys**, and it is bounded on
+*both* sides.
 
-## 8. Run configuration questions as a matrix, not from theory
+Too many frames and the model invents motion and ignores the keys —
+these are trained on 81-frame clips, so 21 frames between two drawings
+one drawing apart buys most a second of hallucinated running.
+
+Too few and there is physically nowhere for an intermediate pose to
+live. Wan-family VAEs compress time 4:1, and the pipeline allocates
+`(num_frames - 1) // 4 + 1` latent frames with the start/end mask
+grouped by four. Count the latent groups that are **fully interior** —
+neither key pinned inside them:
+
+| num_frames | latent frames | fully-interior latents |
+|---|---|---|
+| 5 | 2 | **none** — interior shares a latent with the end key |
+| 9 | 3 | 1 — the minimum that can represent travel |
+| 13 | 4 | 2 |
+| 21 | 6 | 4, and far enough from the keys to drift |
+
+At five frames the interior is decoder upsampling of the end pose, so
+the foot jumps and holds no matter what prompt, cfg or step count is
+used. **Compute this table for any new model before running a sweep**;
+it tells you the floor, and it costs one script.
+
+## 9. Run configuration questions as a matrix, not from theory
 
 When the operator asks what to put in a prompt, or which setting to use,
 **build the matrix and run it.** A well-formed prior about how text
@@ -136,7 +186,7 @@ Design the arms so each adds exactly one kind of information, so the
 responsible kind can be isolated. Then **say plainly which arms you did
 not run** — a four-arm table reporting two arms reads as four.
 
-## 9. The write-up
+## 10. The write-up
 
 `docs/planning/<model>-poc.md`, dated, cross-linked to
 `pencil-test-architecture.md` and the previous spike. Structure that has
@@ -157,7 +207,7 @@ Then update, in the same commit: the candidate table in
 `docs/bibliography.bib` with the model and any inference library used,
 each `note` carrying the licence and the date its lineage was traced.
 
-## 10. Archive the evidence out of tree
+## 11. Archive the evidence out of tree
 
 The corpus art is owned by the client and is not published, so
 **generated frames derive from it and are not published either.**
@@ -170,7 +220,7 @@ mkdir -p "$OUT"/{montages,frames}
 
 Name the path in the write-up's final section.
 
-## 11. Commit, and state the disposition
+## 12. Commit, and state the disposition
 
 Never `git add -A` — it sweeps up whatever the operator left in the tree.
 Add the paths you touched, by name.

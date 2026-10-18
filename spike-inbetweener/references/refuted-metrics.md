@@ -63,7 +63,41 @@ than another purely because its images were brighter.
 **Thresholds must be a fraction of the image's own range** — e.g. the
 1st and 99th percentiles, then a fraction of the span between them.
 
+### Frame-by-frame coherence, read by eye
+
+Not an automatic metric but my own judgment, and it failed the same way
+the automatic ones did, which is why it belongs in this file.
+
+Judging each frame on whether the drawing holds together — one head, two
+legs, hat attached, cane in a hand, no doubling — passed a sequence in
+which the front foot **jumps to the end position and holds for three
+frames**. Every one of those frames is a fine drawing. None of them is
+an inbetween.
+
+Dead because **coherence is a precondition, not the criterion.**
+Intermediacy is a property of a part's position *across* a sequence and
+is invisible in any single frame, so no per-frame check of any kind —
+human or automatic — can find it.
+
+The replacement view: crop one identical band around the moving part
+across every frame, enlarge, and montage. See SKILL.md §5.
+
 ## Still standing, unvalidated
+
+### Position of an identifiable extremity
+
+The operator's own criterion, stated while rejecting eleven of twelve
+sequences: does a named part — the front foot — travel through positions
+intermediate between the two keys, in order, without jumping or holding?
+
+This is the first candidate that measures **travel** rather than shape
+change, which is exactly what the refuted ink centroid failed to do, and
+it comes from watching an animator read drawings rather than from
+inventing a statistic.
+
+Untested as code. It needs a part detector or a tracked point, which is
+real work; but it is the only candidate so far whose failure mode is not
+already known.
 
 ### Connected-component topology
 
