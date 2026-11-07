@@ -12,7 +12,8 @@ down anywhere near them.
 | Apache-2.0, MIT, BSD-3, CC-BY | accepted |
 | OpenRAIL-M | **accepted** 2026-10-13 — field-of-use restrictions are neither a commercial nor an ethical concern for this project |
 | CC-BY-SA-4.0 | accepted for data and targets |
-| LTX-2 Community License Agreement | **accepted** 2026-11-07 for Lightricks LTX-2 / 2.x weights, on behalf of Wiki Wiki Cartoons — free under $10M revenue, LoRAs are Derivatives, no duty to publish. Confirm the text shipped with each gated release (2.5) before relying on it |
+| LTX-2 Community License Agreement | **accepted** 2026-11-07 for LTX-2 / 2.3 weights, on behalf of Wiki Wiki Cartoons — free under $10M revenue, LoRAs are Derivatives, no duty to publish; item 20 bars products competing with Lightricks |
+| LTX-2.x Community License Agreement | **pending** — covers LTX-2.5 (`LICENSE-2_x` in the LTX-2 repo). Adds AI-regulation duties, no stripping watermarks or latent disclosure, LoRA transfer limits. A separate class: one LTX release can change agreements, so read the repo README's model table |
 | **anything non-commercial** | **blocks**, for code and for weights alike |
 
 Ask the operator before accepting a class not on this list. Do not
